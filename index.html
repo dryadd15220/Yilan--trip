@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宜蘭兩日情侶輕鬆行程</title>
+  <style>
+    :root {
+      --bg: #f7f3ea;
+      --ink: #292721;
+      --muted: #70695f;
+      --line: #ded2be;
+      --green: #49633f;
+      --brown: #8a5c39;
+      --card: #fffaf0;
+      --soft: #f2eadb;
+      --warn: #fff4cf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+    }
+    header {
+      padding: 22px 18px 14px;
+      background: #efe6d7;
+      border-bottom: 1px solid var(--line);
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 12px 36px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+      letter-spacing: 0;
+    }
+    header p, .desc, .small {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .notice, .day, .backup, .budget {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+    .notice {
+      padding: 13px 14px;
+      font-size: 14px;
+      background: var(--warn);
+    }
+    .day h2, .backup h2 {
+      margin: 0;
+      padding: 13px 14px;
+      font-size: 19px;
+      color: #fff;
+      background: var(--green);
+    }
+    .backup h2 { background: var(--brown); }
+    .budget h2 {
+      margin: 0;
+      padding: 13px 14px;
+      font-size: 19px;
+      color: #fff;
+      background: var(--brown);
+    }
+    .budget-body { padding: 13px 14px 15px; }
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .budget-card {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .budget-card strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    .budget-card span {
+      color: var(--brown);
+      font-weight: 800;
+    }
+    .expense-row {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 8px;
+      align-items: center;
+      margin: 8px 0;
+    }
+    .expense-row label {
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .expense-row input {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 16px;
+      background: #fffdf8;
+      color: var(--ink);
+    }
+    .expense-total {
+      margin-top: 11px;
+      padding: 11px;
+      border-radius: 8px;
+      background: #efe2cc;
+      font-weight: 800;
+    }
+    .expense-total span { color: var(--brown); }
+    .cost-row {
+      display: grid;
+      grid-template-columns: 1fr 118px;
+      gap: 8px;
+      align-items: center;
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin: 10px 0;
+    }
+    .cost-row label {
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .cost-row label span {
+      display: block;
+      color: var(--brown);
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .cost-row input {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--ink);
+    }
+    details.stop {
+      display: block;
+      border-top: 1px solid var(--line);
+    }
+    details.stop summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 64px 1fr 22px;
+      gap: 10px;
+      align-items: start;
+      padding: 13px 14px;
+    }
+    details.stop summary::-webkit-details-marker { display: none; }
+    .time {
+      color: var(--brown);
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .title {
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+    .chev {
+      color: var(--muted);
+      font-size: 18px;
+      padding-top: 1px;
+    }
+    details[open] .chev { transform: rotate(90deg); }
+    .panel {
+      padding: 0 14px 14px 88px;
+    }
+    .info {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+    }
+    .info strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--green);
+    }
+    ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    li { margin: 4px 0; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    a.btn.secondary { background: #7b6a57; }
+    a.btn.light {
+      color: var(--ink);
+      background: #eadfcf;
+      border: 1px solid var(--line);
+    }
+    .backup { padding-bottom: 10px; }
+    .backup-group { padding: 12px 14px 0; }
+    .backup-group h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+    .backup-item {
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .backup-item:first-of-type { border-top: 0; }
+    @media (max-width: 560px) {
+      h1 { font-size: 22px; }
+      .budget-grid { grid-template-columns: 1fr; }
+      .cost-row { grid-template-columns: 1fr; }
+      details.stop summary {
+        grid-template-columns: 54px 1fr 18px;
+        padding: 12px;
+      }
+      .panel { padding: 0 12px 13px 76px; }
+      .actions a.btn { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>宜蘭兩日情侶輕鬆行程</h1>
+    <p>開車兩天｜女朋友吃素｜體力保留｜住宿羅東夜市附近</p>
+    <p>點開每一站：看要做什麼、推薦點什麼、食記連結，再按導航直接開 Google Maps。</p>
+  </header>
+
+  <main>
+    <section class="notice">
+      <strong>出門前先確認：</strong>餐廳營業時間、店休、是否全素或蛋奶素，出發前再用 Google Maps 或電話確認一次。住宿、訂房編號、車牌與個人資料不要放在公開網頁上。
+    </section>
+
+    <section class="budget">
+      <h2>預估花費與記帳</h2>
+      <div class="budget-body">
+        <div class="small">以下抓兩人同行、開車、住羅東一晚、吃素正餐加點心。住宿若你已付訂金，就只看「現場還要付」的部分。</div>
+        <div class="budget-grid">
+          <div class="budget-card">
+            <strong>交通：iRent＋油錢＋停車</strong>
+            <span>約 $2,200-$3,800</span>
+            <div class="small">看租車時數、里程、國道、停車而定。</div>
+          </div>
+          <div class="budget-card">
+            <strong>住宿：羅東 1 晚</strong>
+            <span>約 $1,800-$2,800</span>
+            <div class="small">依房型、平台折扣、是否已付款調整。</div>
+          </div>
+          <div class="budget-card">
+            <strong>正餐：2-3 餐素食</strong>
+            <span>約 $1,000-$1,800</span>
+            <div class="small">Loving Hut、禾安素食坊，兩人合計。</div>
+          </div>
+          <div class="budget-card">
+            <strong>點心咖啡伴手禮</strong>
+            <span>約 $1,000-$2,500</span>
+            <div class="small">阿宗芋冰、咖啡、烏龜島、奕順軒。</div>
+          </div>
+        </div>
+        <div class="expense-total">兩人總預估：<span>約 $6,800-$15,500</span>。如果住宿已付，現場大概抓 <span>$5,000-$12,700</span> 比較舒服。</div>
+
+        <div class="info" style="margin-top:12px;">
+          <strong>手機記帳</strong>
+          實際花費改放在每個行程點裡。填完會自動存在這台手機的瀏覽器；Day 2 最後會自動加總。
+        </div>
+      </div>
+    </section>
+
+    <section class="day">
+      <h2>Day 1｜頭城海線 → 羅東入住</h2>
+
+      <details class="stop" open>
+        <summary>
+          <div class="time">08:30</div>
+          <div>
+            <div class="title">取 iRent，出發宜蘭</div>
+            <div class="desc">抓 1.5 小時到頭城。國5若塞車，後面縮短頭城老街。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>在這裡要幹嘛</strong>
+            先買水、濕紙巾、暈車藥或薄外套。導航先設蘭陽博物館，不要一開始就設太遠，節奏比較穩。
+          </div>
+          <div class="cost-row">
+            <label for="actual-car">預估：租車／油錢／停車／國道 <span>$2,200-$3,800</span></label>
+            <input id="actual-car" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E8%98%AD%E9%99%BD%E5%8D%9A%E7%89%A9%E9%A4%A8&travelmode=driving">導航到蘭陽博物館</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop">
+        <summary>
+          <div class="time">10:30</div>
+          <div>
+            <div class="title">蘭陽博物館</div>
+            <div class="desc">室內、有冷氣、好拍照，女友體力友善。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>推薦玩法</strong>
+            <ul>
+              <li>外觀斜面建築先拍一組情侶照。</li>
+              <li>館內慢慢看 60-75 分鐘就好，不用每區看完。</li>
+              <li>如果女友累，直接去午餐，不硬逛紀念品區。</li>
+            </ul>
+          </div>
+          <div class="cost-row">
+            <label for="actual-museum">預估：門票／停車 <span>$200-$500</span></label>
+            <input id="actual-museum" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E8%98%AD%E9%99%BD%E5%8D%9A%E7%89%A9%E9%A4%A8&travelmode=driving">導航</a>
+            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=%E8%98%AD%E9%99%BD%E5%8D%9A%E7%89%A9%E9%A4%A8">查景點</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop">
+        <summary>
+          <div class="time">12:00</div>
+          <div>
+            <div class="title">午餐首選：禾安素食坊</div>
+            <div class="desc">頭城素食越南料理，吃素正餐最穩。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>推薦點法</strong>
+            <ul>
+              <li>優先點湯麵、河粉、乾拌麵類，飽足又不膩。</li>
+              <li>如果有春捲、炸物或小菜，可以點一份兩人分著吃。</li>
+              <li>女友若吃全素，先確認有沒有蛋、奶、五辛。</li>
+            </ul>
+          </div>
+          <div class="cost-row">
+            <label for="actual-hean">預估：兩人午餐 <span>$300-$600</span></label>
+            <input id="actual-hean" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E7%A6%BE%E5%AE%89%E7%B4%A0%E9%A3%9F%E5%9D%8A%20%E9%A0%AD%E5%9F%8E&travelmode=driving">導航</a>
+            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=%E7%A6%BE%E5%AE%89%E7%B4%A0%E9%A3%9F%E5%9D%8A%20%E9%A0%AD%E5%9F%8E">查店</a>
+            <a class="btn light" href="https://www.google.com/search?q=%E7%A6%BE%E5%AE%89%E7%B4%A0%E9%A3%9F%E5%9D%8A+%E9%A3%9F%E8%A8%98+%E6%8E%A8%E8%96%A6%E9%A4%90%E9%BB%9E">食記搜尋</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop">
+        <summary>
+          <div class="time">13:10</div>
+          <div>
+            <div class="title">頭城老街</div>
+            <div class="desc">散步 30-40 分鐘就好，當飯後消化。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>推薦玩法</strong>
+            <ul>
+              <li>走老街、拍老屋門面、找樹蔭慢慢晃。</li>
+              <li>小吃不要亂買，很多會有蔥蒜、豬油或葷湯底。</li>
+              <li>把重點留給下一站阿宗芋冰，這段不要吃太飽。</li>
+            </ul>
+          </div>
+          <div class="cost-row">
+            <label for="actual-oldstreet">預估：散步／飲料小買 <span>$0-$200</span></label>
+            <input id="actual-oldstreet" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E9%A0%AD%E5%9F%8E%E8%80%81%E8%A1%97&travelmode=driving">導航</a>
+            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=%E9%A0%AD%E5%9F%8E%E8%80%81%E8%A1%97">查景點</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop">
+        <summary>
+          <div class="time">14:00</div>
+          <div>
+            <div class="title">阿宗芋冰城＋三合餅鋪</div>
+            <div class="desc">冰品休息站，順買伴手禮。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>推薦點法</strong>
+            <ul>
+              <li>阿宗芋冰：芋頭必點，花生、桂圓、紫米、鳳梨也適合搭。</li>
+              <li>兩人可點一杯三球先試味道，喜歡再加點。</li>
+              <li>三合餅鋪可買燒餅、點心當伴手禮；全素先問奶蛋。</li>
+            </ul>
+          </div>
+          <div class="cost-row">
+            <label for="actual-ice">預估：冰品＋三合餅鋪 <span>$200-$700</span></label>
+            <input id="actual-ice" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E9%98%BF%E5%AE%97%E8%8A%8B%E5%86%B0%E5%9F%8E&travelmode=driving">導航阿宗芋冰</a>
+            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E5%90%88%E9%A4%85%E9%8B%AA%20%E9%A0%AD%E5%9F%8E%E9%96%80%E5%B8%82">查三合餅鋪</a>
+            <a class="btn light" href="https://vocus.cc/article/6981dcb6fd89780001f6e093">阿宗食記</a>
+            <a class="btn light" href="https://menutaiwan.com/tw/restaurants/AwG5pioYNk">阿宗評價</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop">
+        <summary>
+          <div class="time">14:50</div>
+          <div>
+            <div class="title">烏石港／外澳海邊</div>
+            <div class="desc">看海、拍龜山島遠景，不搭船。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>推薦玩法</strong>
+            <ul>
+              <li>停留 30-40 分鐘，看海、拍照、吹風就好。</li>
+              <li>不要排賞鯨或登龜山島，會變成另一種高體力行程。</li>
+              <li>如果天氣太熱，直接縮短，去咖啡廳坐著。</li>
+            </ul>
+          </div>
+          <div class="cost-row">
+            <label for="actual-harbor">預估：停車／飲料 <span>$0-$200</span></label>
+            <input id="actual-harbor" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E7%83%8F%E7%9F%B3%E6%B8%AF&travelmode=driving">導航烏石港</a>
+            <a class="btn secondary" href="https://www.google.com/maps/dir/?api=1&destination=%E5%A4%96%E6%BE%B3%E6%B2%99%E7%81%98&travelmode=driving">導航外澳</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop">
+        <summary>
+          <div class="time">16:00</div>
+          <div>
+            <div class="title">伯朗咖啡城堡，或外澳海景咖啡</div>
+            <div class="desc">下午茶休息，拍海景情侶照。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>推薦點法</strong>
+            <ul>
+              <li>點一杯咖啡加一份甜點就好，不要吃太飽，晚上還要羅東。</li>
+              <li>女友不喝咖啡就點茶、果汁或冰飲。</li>
+              <li>伯朗若沒開，不硬跑，直接找外澳海景咖啡。</li>
+            </ul>
+          </div>
+          <div class="cost-row">
+            <label for="actual-coffee">預估：兩人下午茶 <span>$300-$700</span></label>
+            <input id="actual-coffee" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E4%BC%AF%E6%9C%97%E5%92%96%E5%95%A1%E5%9F%8E%E5%A0%A1&travelmode=driving">導航伯朗</a>
+            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%96%E6%BE%B3%20%E6%B5%B7%E6%99%AF%E5%92%96%E5%95%A1">查外澳咖啡</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop">
+        <summary>
+          <div class="time">18:00</div>
+          <div>
+            <div class="title">入住：羅東夜市附近住宿</div>
+            <div class="desc">先停車洗澡休息，晚上走路短逛就好。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>推薦做法</strong>
+            <ul>
+              <li>先辦入住、把車停好，休息 30 分鐘再出門。</li>
+              <li>晚上不要安排開車移動，飯店附近走路就好。</li>
+              <li>夜市只短逛 40-60 分鐘，女友累就回房間。</li>
+            </ul>
+          </div>
+          <div class="cost-row">
+            <label for="actual-hotel">預估：羅東住宿 <span>$1,800-$2,800</span></label>
+            <input id="actual-hotel" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%85%E6%9D%B1%E5%A4%9C%E5%B8%82%20%E4%BD%8F%E5%AE%BF">查羅東住宿</a>
+            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%85%E6%9D%B1%E5%A4%9C%E5%B8%82">查羅東夜市</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop">
+        <summary>
+          <div class="time">19:00</div>
+          <div>
+            <div class="title">晚餐：Loving Hut 愛家羅東店／夜市點心</div>
+            <div class="desc">正餐吃純素，夜市當點心。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>推薦點法</strong>
+            <ul>
+              <li>Loving Hut：麻辣臭豆腐、飯麵類、焗烤或排餐類可看菜單選。</li>
+              <li>如果女友怕辣，麻辣類改成一般湯麵或飯類。</li>
+              <li>夜市點心：豆花、仙草、地瓜球、飲料、水果比較安全；炸物共鍋、滷味、蔥油餅先避開。</li>
+            </ul>
+          </div>
+          <div class="cost-row">
+            <label for="actual-dinner1">預估：兩人晚餐＋夜市點心 <span>$600-$1,200</span></label>
+            <input id="actual-dinner1" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Loving%20Hut%20%E6%84%9B%E5%AE%B6%20%E7%BE%85%E6%9D%B1%E5%BA%97&travelmode=driving">導航 Loving Hut</a>
+            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%85%E6%9D%B1%E5%A4%9C%E5%B8%82%20%E7%B4%A0%E9%A3%9F">查夜市素食</a>
+            <a class="btn light" href="https://food.timetables.tw/restaurant/ChIJISo4HH_mZzQRTEfmRpTyrfY/">Loving Hut 食記</a>
+            <a class="btn light" href="https://food.suiis.com/menu.aspx?id=700015498">Loving Hut 菜單</a>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="day">
+      <h2>Day 2｜羅東慢玩 → 烏龜島 → 回程</h2>
+
+      <details class="stop">
+        <summary>
+          <div class="time">09:30</div>
+          <div>
+            <div class="title">退房，行李放車上</div>
+            <div class="desc">不趕早，睡飽比較重要。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>在這裡要幹嘛</strong>
+            檢查手機電量、行動電源、停車繳費、伴手禮空間。早餐若飯店沒有吃飽，先買飲料或小點再去林場。
+          </div>
+          <div class="cost-row">
+            <label for="actual-breakfast">預估：早餐／飲料補給 <span>$0-$300</span></label>
+            <input id="actual-breakfast" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E7%BE%85%E6%9D%B1%E6%9E%97%E6%A5%AD%E6%96%87%E5%8C%96%E5%9C%92%E5%8D%80&travelmode=driving">導航到林場</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop">
+        <summary>
+          <div class="time">10:00</div>
+          <div>
+            <div class="title">羅東林業文化園區</div>
+            <div class="desc">平地散步、拍照，舒服停 60 分鐘。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>推薦玩法</strong>
+            <ul>
+              <li>拍鐵道、木造建築、水池倒影。</li>
+              <li>走 45-60 分鐘即可，不用每個展示館都進。</li>
+              <li>下雨或太熱，直接改羅東咖啡廳休息。</li>
+            </ul>
+          </div>
+          <div class="cost-row">
+            <label for="actual-forest">預估：門票／停車／飲料 <span>$0-$200</span></label>
+            <input id="actual-forest" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E7%BE%85%E6%9D%B1%E6%9E%97%E6%A5%AD%E6%96%87%E5%8C%96%E5%9C%92%E5%8D%80&travelmode=driving">導航</a>
+            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%85%E6%9D%B1%E6%9E%97%E6%A5%AD%E6%96%87%E5%8C%96%E5%9C%92%E5%8D%80">查景點</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop">
+        <summary>
+          <div class="time">11:30</div>
+          <div>
+            <div class="title">午餐：Loving Hut 愛家羅東店</div>
+            <div class="desc">純素優先，第二天午餐也穩。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>推薦點法</strong>
+            <ul>
+              <li>如果前一晚已吃 Loving Hut，這餐改搜尋羅東素食店。</li>
+              <li>午餐建議吃飯麵主食，不要只吃點心，下午才不會累。</li>
+              <li>想吃清爽一點，就避開炸物和重辣。</li>
+            </ul>
+          </div>
+          <div class="cost-row">
+            <label for="actual-lunch2">預估：兩人午餐 <span>$500-$900</span></label>
+            <input id="actual-lunch2" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Loving%20Hut%20%E6%84%9B%E5%AE%B6%20%E7%BE%85%E6%9D%B1%E5%BA%97&travelmode=driving">導航</a>
+            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%85%E6%9D%B1%20%E7%B4%A0%E9%A3%9F">查羅東素食</a>
+            <a class="btn light" href="https://food.timetables.tw/restaurant/ChIJISo4HH_mZzQRTEfmRpTyrfY/">食記</a>
+            <a class="btn light" href="https://food.suiis.com/menu.aspx?id=700015498">菜單</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop">
+        <summary>
+          <div class="time">12:50</div>
+          <div>
+            <div class="title">奕順軒羅東店</div>
+            <div class="desc">買伴手禮，奶凍捲多半含奶蛋。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>推薦買法</strong>
+            <ul>
+              <li>奶凍捲、桂圓蛋糕、餅乾類看成分再買。</li>
+              <li>全素女友要避開奶蛋，送人可買一般款。</li>
+              <li>買完直接放車上，別提著跑景點。</li>
+            </ul>
+          </div>
+          <div class="cost-row">
+            <label for="actual-yishun">預估：伴手禮 <span>$300-$1,200</span></label>
+            <input id="actual-yishun" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E5%A5%95%E9%A0%86%E8%BB%92%20%E7%BE%85%E6%9D%B1%E5%BA%97&travelmode=driving">導航</a>
+            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=%E5%A5%95%E9%A0%86%E8%BB%92%20%E7%BE%85%E6%9D%B1%E5%BA%97">查店</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop" open>
+        <summary>
+          <div class="time">13:30</div>
+          <div>
+            <div class="title">烏龜島 OGOOD 咖啡／點心／伴手禮</div>
+            <div class="desc">冬山田野玻璃屋，不是龜山島，不用搭船。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>推薦玩法與點法</strong>
+            <ul>
+              <li>拍玻璃屋、田野背景、龜山島造型伴手禮。</li>
+              <li>點咖啡或茶飲坐 45-60 分鐘，當下午恢復體力站。</li>
+              <li>伴手禮可看龜山餅、蜜餞、禮盒；全素先問奶蛋蜂蜜。</li>
+            </ul>
+          </div>
+          <div class="cost-row">
+            <label for="actual-ogood">預估：咖啡點心＋伴手禮 <span>$400-$1,200</span></label>
+            <input id="actual-ogood" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E7%83%8F%E9%BE%9C%E5%B3%B6%20OGOOD%20%E5%AE%9C%E8%98%AD%E5%86%AC%E5%B1%B1&travelmode=driving">導航</a>
+            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=%E7%83%8F%E9%BE%9C%E5%B3%B6%20OGOOD%20%E5%AE%9C%E8%98%AD%E5%86%AC%E5%B1%B1">查店</a>
+            <a class="btn light" href="https://www.ogood.tw/">官方網站</a>
+            <a class="btn light" href="https://www.peipeipigtravel.com/ogood/">食記</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop">
+        <summary>
+          <div class="time">15:00</div>
+          <div>
+            <div class="title">冬山河生態綠舟，或直接回程</div>
+            <div class="desc">女友有體力再去，沒有就跳過。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>推薦玩法</strong>
+            <ul>
+              <li>只走一小段，或搭電動小船，不要走完整圈。</li>
+              <li>如果已經熱、累、想睡，這站直接取消最舒服。</li>
+              <li>這站不是必去，是用來看當天體力加碼。</li>
+            </ul>
+          </div>
+          <div class="cost-row">
+            <label for="actual-greenark">預估：門票／停車／小船 <span>$0-$700</span></label>
+            <input id="actual-greenark" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E5%86%AC%E5%B1%B1%E6%B2%B3%E7%94%9F%E6%85%8B%E7%B6%A0%E8%88%9F&travelmode=driving">導航</a>
+            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=%E5%86%AC%E5%B1%B1%E6%B2%B3%E7%94%9F%E6%85%8B%E7%B6%A0%E8%88%9F">查景點</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop">
+        <summary>
+          <div class="time">16:30</div>
+          <div>
+            <div class="title">開車回原取車點還車</div>
+            <div class="desc">傍晚國5可能塞，抓 1.5-2 小時。</div>
+          </div>
+          <div class="chev">›</div>
+        </summary>
+        <div class="panel">
+          <div class="info">
+            <strong>回程提醒</strong>
+            上車前先買水、上廁所、設定導航。若冬山河跳過，早點回去比硬撐舒服。
+          </div>
+          <div class="cost-row">
+            <label for="actual-return">預估：回程補給／其他 <span>$0-$300</span></label>
+            <input id="actual-return" class="expense-input" type="number" inputmode="numeric" min="0" placeholder="實際">
+          </div>
+          <div class="expense-total">目前兩天總實際花費：<span id="expense-total">$0</span></div>
+          <div class="actions">
+            <a class="btn light" href="#" id="expense-clear">清空全部實際花費</a>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps">開 Google Maps 自行設定還車點</a>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="backup">
+      <h2>餐廳、小點心、下雨備案</h2>
+
+      <div class="backup-group">
+        <h3>頭城午餐備案</h3>
+        <div class="backup-item">
+          <div class="title">禾安素食坊</div>
+          <div class="small">首選，素食越南料理；先問全素、蛋奶素、五辛。</div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E7%A6%BE%E5%AE%89%E7%B4%A0%E9%A3%9F%E5%9D%8A%20%E9%A0%AD%E5%9F%8E">查店</a>
+            <a class="btn light" href="https://www.google.com/search?q=%E7%A6%BE%E5%AE%89%E7%B4%A0%E9%A3%9F%E5%9D%8A+%E9%A3%9F%E8%A8%98">食記搜尋</a>
+          </div>
+        </div>
+        <div class="backup-item">
+          <div class="title">頭城素食搜尋</div>
+          <div class="small">店休或客滿時，直接找附近素食，不要在漁港賭。</div>
+          <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E9%A0%AD%E5%9F%8E%20%E7%B4%A0%E9%A3%9F">查附近素食</a></div>
+        </div>
+      </div>
+
+      <div class="backup-group">
+        <h3>羅東正餐備案</h3>
+        <div class="backup-item">
+          <div class="title">Loving Hut 愛家羅東店</div>
+          <div class="small">純素最穩；麻辣臭豆腐、飯麵主食可優先看。</div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Loving%20Hut%20%E6%84%9B%E5%AE%B6%20%E7%BE%85%E6%9D%B1%E5%BA%97">查店</a>
+            <a class="btn light" href="https://food.timetables.tw/restaurant/ChIJISo4HH_mZzQRTEfmRpTyrfY/">食記</a>
+            <a class="btn light" href="https://food.suiis.com/menu.aspx?id=700015498">菜單</a>
+          </div>
+        </div>
+        <div class="backup-item">
+          <div class="title">羅東素食地圖搜尋</div>
+          <div class="small">臨時換餐廳就用這個。</div>
+          <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%85%E6%9D%B1%20%E7%B4%A0%E9%A3%9F">查附近素食</a></div>
+        </div>
+      </div>
+
+      <div class="backup-group">
+        <h3>甜點、咖啡、伴手禮</h3>
+        <div class="backup-item">
+          <div class="title">阿宗芋冰城</div>
+          <div class="small">芋頭必點，花生、桂圓、紫米、鳳梨可搭。</div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E5%AE%97%E8%8A%8B%E5%86%B0%E5%9F%8E">查店</a>
+            <a class="btn light" href="https://vocus.cc/article/6981dcb6fd89780001f6e093">食記</a>
+          </div>
+        </div>
+        <div class="backup-item">
+          <div class="title">烏龜島 OGOOD</div>
+          <div class="small">咖啡、點心、伴手禮，Day 2 下午很適合。</div>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E7%83%8F%E9%BE%9C%E5%B3%B6%20OGOOD%20%E5%AE%9C%E8%98%AD%E5%86%AC%E5%B1%B1">查店</a>
+            <a class="btn light" href="https://www.peipeipigtravel.com/ogood/">食記</a>
+          </div>
+        </div>
+        <div class="backup-item">
+          <div class="title">羅東夜市素食點心</div>
+          <div class="small">豆花、仙草、飲料、地瓜球較安全；炸物共鍋要避開。</div>
+          <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%85%E6%9D%B1%E5%A4%9C%E5%B8%82%20%E7%B4%A0%E9%A3%9F">查夜市素食</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var storageKey = "yilan-0611-0612-expenses";
+      var inputs = Array.prototype.slice.call(document.querySelectorAll(".expense-input"));
+      var totalEl = document.getElementById("expense-total");
+      var clearBtn = document.getElementById("expense-clear");
+
+      function formatTwd(value) {
+        return "$" + Math.round(value || 0).toLocaleString("zh-TW");
+      }
+
+      function loadSaved() {
+        try {
+          var saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+          inputs.forEach(function (input) {
+            if (saved[input.id] !== undefined) input.value = saved[input.id];
+          });
+        } catch (error) {
+          localStorage.removeItem(storageKey);
+        }
+      }
+
+      function saveAndTotal() {
+        var data = {};
+        var total = 0;
+        inputs.forEach(function (input) {
+          var value = Number(input.value || 0);
+          if (value > 0) data[input.id] = value;
+          total += value;
+        });
+        localStorage.setItem(storageKey, JSON.stringify(data));
+        totalEl.textContent = formatTwd(total);
+      }
+
+      loadSaved();
+      saveAndTotal();
+      inputs.forEach(function (input) {
+        input.addEventListener("input", saveAndTotal);
+      });
+      clearBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        inputs.forEach(function (input) { input.value = ""; });
+        localStorage.removeItem(storageKey);
+        saveAndTotal();
+      });
+    })();
+  </script>
+</body>
+</html>
